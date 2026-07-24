@@ -1,0 +1,351 @@
+/* ---------- Base / Reset ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(180deg, #f5f7fb 0%, #eef1f8 100%);
+  color: #1f2430;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px 80px;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  text-align: center;
+  max-width: 700px;
+  margin-bottom: 32px;
+}
+
+.app-header h1 {
+  font-size: 2.6rem;
+  margin: 0 0 8px;
+  background: linear-gradient(90deg, #4f46e5, #6d28d9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.app-subtitle {
+  color: #5a6072;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+/* ---------- Main layout ---------- */
+.app-main {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---------- Input box ---------- */
+.input-box {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(30, 34, 60, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input-textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 260px;
+  padding: 16px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  border: 1px solid #dde1ec;
+  border-radius: 12px;
+  font-family: inherit;
+  color: #1f2430;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.input-textarea:focus {
+  border-color: #6d28d9;
+}
+
+.input-textarea:disabled {
+  background: #f8f9fc;
+  color: #9297a6;
+}
+
+.analyze-button {
+  align-self: flex-end;
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(90deg, #4f46e5, #6d28d9);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.analyze-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.analyze-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Loading spinner shown inside the Analyze button */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  display: inline-block;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Error banner ---------- */
+.error-banner {
+  background: #fdecec;
+  color: #b02a2a;
+  border: 1px solid #f3b8b8;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+
+/* ---------- Results ---------- */
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Score card */
+.score-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(30, 34, 60, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.score-circle {
+  flex-shrink: 0;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 6px solid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-number {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.score-out-of {
+  font-size: 0.75rem;
+  color: #8a8f9e;
+}
+
+.score-details {
+  flex: 1;
+  min-width: 220px;
+}
+
+.company-name {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6d28d9;
+  margin-bottom: 6px;
+}
+
+.score-label {
+  display: inline-block;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.score-verdict {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1f2430;
+}
+
+.reading-time {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #5a6072;
+}
+
+/* Pros / cons verdict grid */
+.pros-cons-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.pros-card,
+.cons-card {
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 20px rgba(30, 34, 60, 0.06);
+}
+
+.pros-card {
+  background: #f2fbf5;
+  border: 1px solid #cdeed9;
+}
+
+.cons-card {
+  background: #fdf2f2;
+  border: 1px solid #f6d3d3;
+}
+
+.pros-cons-title {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #1f2430;
+}
+
+.pros-cons-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #33384a;
+}
+
+.pros-cons-list li {
+  margin-bottom: 6px;
+}
+
+.pros-cons-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Highlighted "Key Points" card sits full-width above the detail grid */
+.section-highlight {
+  border-left-color: #6d28d9;
+  background: #faf9ff;
+}
+
+/* Section grid */
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.section-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 20px rgba(30, 34, 60, 0.06);
+  border-left: 4px solid #4f46e5;
+}
+
+.section-warning {
+  border-left-color: #e0a800;
+}
+
+.section-danger {
+  border-left-color: #d64545;
+}
+
+.section-title {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #1f2430;
+}
+
+.section-icon {
+  font-size: 1.1rem;
+}
+
+.section-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #40465a;
+}
+
+.section-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #40465a;
+}
+
+.section-empty {
+  margin: 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #9297a6;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .app-header h1 {
+    font-size: 2rem;
+  }
+
+  .score-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .analyze-button {
+    align-self: stretch;
+    justify-content: center;
+  }
+
+  .pros-cons-grid {
+    grid-template-columns: 1fr;
+  }
+}
